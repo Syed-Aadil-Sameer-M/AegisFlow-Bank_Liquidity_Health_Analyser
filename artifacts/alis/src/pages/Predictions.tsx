@@ -62,7 +62,7 @@ export default function Predictions() {
             <option value={90}>90 days</option>
           </select>
           <button
-            onClick={() => generate({ forecastDays })}
+            onClick={() => generate({ data: { forecastDays } })}
             disabled={isPending}
             className="flex items-center gap-2 px-4 py-2 text-sm font-semibold bg-primary text-primary-foreground rounded-sm hover:bg-primary/90 transition-colors disabled:opacity-50"
           >
@@ -172,7 +172,7 @@ export default function Predictions() {
           <h3 className="text-lg font-semibold mb-2">No Forecasts Yet</h3>
           <p className="text-muted-foreground text-sm mb-4">Add financial data then generate your first forecast.</p>
           <button
-            onClick={() => generate({ forecastDays })}
+            onClick={() => generate({ data: { forecastDays } })}
             disabled={isPending}
             className="px-4 py-2 bg-primary text-primary-foreground text-sm font-semibold rounded-sm hover:bg-primary/90 disabled:opacity-50"
           >

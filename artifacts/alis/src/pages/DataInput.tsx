@@ -36,7 +36,7 @@ export default function DataInput() {
   });
   const [isLoadingDemo, setIsLoadingDemo] = useState(false);
 
-  const { data: records, isLoading } = useListFinancialData({ limit: 50 }, { query: { staleTime: 10000 } });
+  const { data: records, isLoading } = useListFinancialData({ limit: 50 }, { query: { staleTime: 10000 } as any });
   const { mutate: createRecord, isPending } = useCreateFinancialData({
     mutation: {
       onSuccess: () => {
@@ -61,12 +61,14 @@ export default function DataInput() {
     e.preventDefault();
     if (!form.deposits || !form.withdrawals || !form.cashBalance) return;
     createRecord({
-      recordDate: form.recordDate,
-      deposits: Number(form.deposits),
-      withdrawals: Number(form.withdrawals),
-      cashBalance: Number(form.cashBalance),
-      interestRate: Number(form.interestRate),
-      notes: form.notes || undefined,
+      data: {
+        recordDate: form.recordDate,
+        deposits: Number(form.deposits),
+        withdrawals: Number(form.withdrawals),
+        cashBalance: Number(form.cashBalance),
+        interestRate: Number(form.interestRate),
+        notes: form.notes || undefined,
+      },
     });
   };
 
@@ -75,7 +77,7 @@ export default function DataInput() {
     for (const row of DEMO_DATA) {
       await new Promise<void>((resolve, reject) => {
         createRecord(
-          { recordDate: row.recordDate, deposits: row.deposits, withdrawals: row.withdrawals, cashBalance: row.cashBalance, interestRate: row.interestRate, notes: row.notes || undefined },
+          { data: { recordDate: row.recordDate, deposits: row.deposits, withdrawals: row.withdrawals, cashBalance: row.cashBalance, interestRate: row.interestRate, notes: row.notes || undefined } },
           { onSuccess: () => resolve(), onError: () => resolve() }
         );
       });

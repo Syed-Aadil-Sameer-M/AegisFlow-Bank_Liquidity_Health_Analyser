@@ -52,7 +52,7 @@ function DoomsdayClock({ days }: { days: number | null }) {
 }
 
 export default function Survival() {
-  const { data, isLoading, refetch } = useGetSurvivalTimeline({ query: { refetchInterval: 60000 } });
+  const { data, isLoading, refetch } = useGetSurvivalTimeline({ query: { refetchInterval: 60000 } as any });
 
   const statusConfig = {
     SAFE: { icon: CheckCircle, color: "text-green-400", bg: "bg-green-400/10 border-green-400/30", label: "Safe Zone" },
@@ -130,8 +130,8 @@ export default function Survival() {
                     <div
                       className="h-1.5 rounded-full"
                       style={{
-                        width: `${data.liquidityHealthScore}%`,
-                        backgroundColor: data.liquidityHealthScore >= 70 ? "#22c55e" : data.liquidityHealthScore >= 40 ? "#f59e0b" : "#ef4444"
+                        width: `${data.liquidityHealthScore ?? 0}%`,
+                        backgroundColor: (data.liquidityHealthScore ?? 0) >= 70 ? "#22c55e" : (data.liquidityHealthScore ?? 0) >= 40 ? "#f59e0b" : "#ef4444"
                       }}
                     />
                   </div>

@@ -39,7 +39,7 @@ function formatCurrency(n: number) {
 }
 
 export default function Dashboard() {
-  const { data: summary, isLoading: loadingSummary } = useGetDashboardSummary({ query: { refetchInterval: 30000 } });
+  const { data: summary, isLoading: loadingSummary } = useGetDashboardSummary({ query: { refetchInterval: 30000 } as any });
   const { data: trends, isLoading: loadingTrends } = useGetDashboardTrends({ days: 30 });
   const { data: alerts } = useGetDashboardAlerts();
 

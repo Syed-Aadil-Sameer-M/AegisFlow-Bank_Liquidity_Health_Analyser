@@ -35,7 +35,7 @@ function RiskMeter({ score }: { score: number }) {
 }
 
 export default function Risk() {
-  const { data: current, isLoading, refetch, isFetching } = useGetCurrentRisk({ query: { staleTime: 30000 } });
+  const { data: current, isLoading, refetch, isFetching } = useGetCurrentRisk({ query: { staleTime: 30000 } as any });
   const { data: history } = useListRiskAssessments();
 
   const historyChartData = history?.slice(-30).reverse().map((r: any, i: number) => ({

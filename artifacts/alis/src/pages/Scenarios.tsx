@@ -14,25 +14,25 @@ function formatCurrency(n: number) {
 const PRESET_SCENARIOS = [
   {
     name: "Mild Stress",
-    type: "STRESS",
+    type: "what_if",
     description: "10% increase in withdrawals over 30 days",
     params: { withdrawalMultiplier: 1.1, depositReduction: 1.0, durationDays: 30 },
   },
   {
     name: "Bank Run — Moderate",
-    type: "BANK_RUN",
+    type: "bank_run",
     description: "50% withdrawal spike simulating moderate bank-run scenario",
     params: { withdrawalMultiplier: 1.5, depositReduction: 0.8, durationDays: 14 },
   },
   {
     name: "Systemic Contagion",
-    type: "CONTAGION",
+    type: "contagion",
     description: "Contagion from 3 peer institutions with doubled withdrawals",
     params: { withdrawalMultiplier: 2.0, depositReduction: 0.7, durationDays: 30, contagionBanks: 3 },
   },
   {
     name: "Severe Crisis",
-    type: "BANK_RUN",
+    type: "bank_run",
     description: "3x withdrawal shock over 7 days — catastrophic scenario",
     params: { withdrawalMultiplier: 3.0, depositReduction: 0.5, durationDays: 7 },
   },
@@ -58,7 +58,7 @@ export default function Scenarios() {
   });
 
   const handleQuickAdd = (preset: typeof PRESET_SCENARIOS[0]) => {
-    createScenario({ name: preset.name, type: preset.type as any, description: preset.description, parameters: preset.params as any });
+    createScenario({ data: { name: preset.name, type: preset.type as any, description: preset.description, parameters: preset.params as any } });
   };
 
   const handleRun = () => {

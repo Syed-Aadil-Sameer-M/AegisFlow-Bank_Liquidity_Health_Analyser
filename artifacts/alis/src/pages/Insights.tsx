@@ -52,7 +52,7 @@ export default function Insights() {
     },
   });
 
-  const handleGenerate = () => generate({ context: "full" });
+  const handleGenerate = () => generate({ data: { context: "full" } });
 
   const panicLevelColors: Record<string, string> = {
     NONE: "text-green-400",
@@ -93,7 +93,7 @@ export default function Insights() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="md:col-span-1">
-              <PanicLevelBar level={panic.panicLevel} score={panic.panicScore} />
+              <PanicLevelBar level={panic.panicLevel} score={panic.panicScore ?? 0} />
               <div className="mt-4 space-y-2 text-xs">
                 <div className="flex items-center justify-between p-2 bg-muted/30 rounded">
                   <span className="text-muted-foreground">Withdrawal Anomaly</span>
