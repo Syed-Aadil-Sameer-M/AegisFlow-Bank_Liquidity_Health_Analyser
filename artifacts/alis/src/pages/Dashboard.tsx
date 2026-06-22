@@ -31,7 +31,8 @@ function SurvivalBadge({ status }: { status: string }) {
   );
 }
 
-function formatCurrency(n: number) {
+function formatCurrency(n: number | undefined | null) {
+  if (n == null || isNaN(n)) return "$0";
   if (Math.abs(n) >= 1e9) return `$${(n / 1e9).toFixed(1)}B`;
   if (Math.abs(n) >= 1e6) return `$${(n / 1e6).toFixed(1)}M`;
   if (Math.abs(n) >= 1e3) return `$${(n / 1e3).toFixed(1)}K`;
@@ -91,8 +92,8 @@ export default function Dashboard() {
                 <span className="text-xs text-muted-foreground font-mono uppercase tracking-wider">Cash Balance</span>
               </div>
               <div className="text-2xl font-bold">{formatCurrency(summary.currentBalance)}</div>
-              <div className={`text-xs font-medium ${summary.netFlow >= 0 ? "text-green-400" : "text-red-400"}`}>
-                {summary.netFlow >= 0 ? "+" : ""}{formatCurrency(summary.netFlow)} net flow
+              <div className={`text-xs font-medium ${(summary.netFlow || 0) >= 0 ? "text-green-400" : "text-red-400"}`}>
+                {(summary.netFlow || 0) >= 0 ? "+" : ""}{formatCurrency(summary.netFlow)} net flow
               </div>
             </div>
 
@@ -125,8 +126,8 @@ export default function Dashboard() {
             {/* LCR Ratio */}
             <div className="bg-card border border-border rounded-sm p-5 flex flex-col gap-2">
               <div className="text-xs text-muted-foreground font-mono uppercase tracking-wider">LCR Ratio</div>
-              <div className={`text-2xl font-bold ${summary.lcrRatio >= 1 ? "text-green-400" : "text-red-400"}`}>
-                {summary.lcrRatio.toFixed(2)}
+              <div className={`text-2xl font-bold ${(summary.lcrRatio || 0) >= 1 ? "text-green-400" : "text-red-400"}`}>
+                {(summary.lcrRatio || 0).toFixed(2)}
               </div>
               <div className="text-xs text-muted-foreground">Min required: 1.00</div>
             </div>

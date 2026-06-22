@@ -33,20 +33,16 @@ app.use(
   }),
 );
 
-app.use(CLERK_PROXY_PATH, clerkProxyMiddleware());
-
 app.use(cors({ credentials: true, origin: true }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.use(
-  clerkMiddleware((req) => ({
-    publishableKey: publishableKeyFromHost(
-      getClerkProxyHost(req) ?? "",
-      process.env.CLERK_PUBLISHABLE_KEY,
-    ),
-  })),
-);
+app.use((req, res, next) => {
+  // Mock Clerk auth for demo purposes
+  // @ts-ignore
+  req.auth = { userId: "demo_user" };
+  next();
+});
 
 app.use("/api", router);
 

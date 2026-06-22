@@ -89,30 +89,14 @@ function SignUpPage() {
 }
 
 function HomeRedirect() {
-  return (
-    <>
-      <Show when="signed-in">
-        <Redirect to="/dashboard" />
-      </Show>
-      <Show when="signed-out">
-        <Home />
-      </Show>
-    </>
-  );
+  return <Redirect to="/dashboard" />;
 }
 
 function ProtectedRoute({ component: Component }: { component: React.ComponentType }) {
   return (
-    <>
-      <Show when="signed-in">
-        <AppLayout>
-          <Component />
-        </AppLayout>
-      </Show>
-      <Show when="signed-out">
-        <Redirect to="/" />
-      </Show>
-    </>
+    <AppLayout>
+      <Component />
+    </AppLayout>
   );
 }
 
